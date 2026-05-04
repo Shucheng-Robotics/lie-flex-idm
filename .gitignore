@@ -1,0 +1,28 @@
+# MATLAB artifacts
+*.asv
+*.m~
+*.mlx.autosave
+slprj/
+*.mex*
+
+# Simulation outputs
+*.mat
+!data/reference/*.mat
+results/
+figures/
+*.fig
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# LaTeX build products
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

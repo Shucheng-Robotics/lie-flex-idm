@@ -1,0 +1,1234 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Noto Sans CJK SC}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Noto Sans CJK SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Noto Sans CJK SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={FlexIDM 技术文档：基于李群/李代数的柔性多体系统 IDM 与 TIDM},
+  pdfauthor={项目代码整理版},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{FlexIDM 技术文档：基于李群/李代数的柔性多体系统 IDM 与 TIDM}
+\author{项目代码整理版}
+\date{2026-05-03}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{项目定位}\label{ux9879ux76eeux5b9aux4f4d}
+
+本项目面向柔性多体系统的运动学与动力学建模，核心对象是一类可用 Cosserat
+rod / 柔性管道描述的细长体。代码使用 \texttt{SE(3)}
+李群描述截面位姿，使用 \texttt{se(3)}
+李代数描述应变、速度和力旋量，并实现了两个核心算法：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{IDM（Inverse Dynamics
+  Model，逆动力学模型）}：在给定柔性广义坐标、速度、加速度及根部运动状态时，计算根部所需
+  wrench 和柔性模态广义力。
+\item
+  \textbf{TIDM（Tangent Inverse Dynamics Model，切线逆动力学模型）}：对
+  IDM 残差进行一阶变分，得到用于隐式 Newmark-Newton
+  时间积分的解析切线矩阵/雅可比矩阵。
+\end{itemize}
+
+该代码已经从原始实验脚本整理为适合 GitHub 展示的库文件结构，包括
+\texttt{src/} 核心函数、\texttt{config/} 参数构造器、\texttt{examples/}
+示例、\texttt{tests/} 冒烟测试、\texttt{docs/} 文档和 CI 配置。
+
+\section{代码总体结构}\label{ux4ee3ux7801ux603bux4f53ux7ed3ux6784}
+
+整理后的目录结构如下：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lie{-}flex{-}idm/}
+\NormalTok{|{-}{-} src/}
+\NormalTok{|   |{-}{-} liegroups/        \# SO(3), SE(3), adjoint, hat/vee, quaternion 工具}
+\NormalTok{|   |{-}{-} idm/              \# 原递推 IDM 的 forward/backward sweep 组件}
+\NormalTok{|   |{-}{-} models/           \# Cosserat 梁/管道模型、IDM、TIDM、Newmark 积分}
+\NormalTok{|   |{-}{-} spectral/         \# Chebyshev/Legendre 配点与微分矩阵}
+\NormalTok{|   |{-}{-} integration/      \# 固定步长 ODE 工具}
+\NormalTok{|   |{-}{-} rigid/            \# 刚体动力学演示函数}
+\NormalTok{|   |{-}{-} utils/            \# 线性代数、水力摩擦等工具}
+\NormalTok{|   \textasciigrave{}{-}{-} visualization/    \# 中心线与姿态可视化}
+\NormalTok{|{-}{-} config/               \# 参数构造函数}
+\NormalTok{|{-}{-} examples/             \# 可复现实验脚本}
+\NormalTok{|{-}{-} tests/                \# MATLAB 冒烟测试}
+\NormalTok{|{-}{-} docs/                 \# 技术文档、API、架构说明}
+\NormalTok{|{-}{-} assets/               \# README 展示图/GIF}
+\NormalTok{|{-}{-} data/reference/       \# 小型参考数据}
+\NormalTok{\textasciigrave{}{-}{-} legacy/               \# 原始脚本，保留用于溯源}
+\end{Highlighting}
+\end{Shaded}
+
+\section{主要接口与数据流}\label{ux4e3bux8981ux63a5ux53e3ux4e0eux6570ux636eux6d41}
+
+\subsection{主运行入口}\label{ux4e3bux8fd0ux884cux5165ux53e3}
+
+推荐的项目使用方式如下：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{startup\_flexid}
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{] }\OperatorTok{=} \VariableTok{beam\_release\_parameters}\NormalTok{(}\SpecialStringTok{\textquotesingle{}dt\textquotesingle{}}\OperatorTok{,}\FloatTok{0.005}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tFinal\textquotesingle{}}\OperatorTok{,}\FloatTok{10.0}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Kee}\OperatorTok{,} \VariableTok{Dee}\NormalTok{] }\OperatorTok{=} \VariableTok{compute\_elastic\_gains}\NormalTok{(}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\OperatorTok{,} \FloatTok{0}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{T}\OperatorTok{,}\VariableTok{q}\OperatorTok{,}\VariableTok{q\_dot}\OperatorTok{,}\VariableTok{q\_dot\_dot}\NormalTok{] }\OperatorTok{=} \VariableTok{Time\_integration\_Newton\_beam\_released\_spectral}\NormalTok{(}\VariableTok{Config}\NormalTok{.}\VariableTok{time}\OperatorTok{,} \VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+其中：
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{startup\_flexid}：将
+  \texttt{src/}、\texttt{config/}、\texttt{examples/} 加入 MATLAB 路径。
+\item
+  \texttt{beam\_release\_parameters}：构造默认柔性管/梁模型参数。
+\item
+  \texttt{compute\_elastic\_gains}：沿空间积分得到降阶刚度矩阵
+  \texttt{Kee} 和阻尼矩阵 \texttt{Dee}。
+\item
+  \texttt{Time\_integration\_Newton\_beam\_released\_spectral}：执行隐式
+  Newmark-Newton 时间积分。
+\item
+  \texttt{IDM\_ORIN\_spectral}：每步计算名义逆动力学 generalized force。
+\item
+  \texttt{TIDM\_spectral}：每步计算切线逆动力学雅可比。
+\end{itemize}
+
+\subsection{参数结构体}\label{ux53c2ux6570ux7ed3ux6784ux4f53}
+
+项目沿用了原代码的两个结构体：
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+结构体 & 作用 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Const} &
+物理参数、选择矩阵、惯性矩阵、当前广义状态、外载荷参数 \\
+\texttt{Config} & 时间步长、空间网格、数值求解器选项、可视化/调试选项 \\
+\end{longtable}
+
+典型字段包括：
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+字段 & 含义 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Config.L} & 柔性体长度 \\
+\texttt{Config.X} & ODE 空间积分网格 \\
+\texttt{Config.V\_a} & 六维应变中哪些分量参与降阶建模 \\
+\texttt{Const.dim\_base} & 柔性广义坐标维度，默认 15 \\
+\texttt{Const.B} & 激活应变选择矩阵 \\
+\texttt{Const.B\_bar} & 约束/未激活应变选择矩阵 \\
+\texttt{Const.M\_cal} & 分布式 6x6 惯性矩阵 \\
+\texttt{Const.Kee}, \texttt{Const.Dee} & 降阶刚度和阻尼矩阵 \\
+\texttt{Const.q}, \texttt{Const.q\_dot}, \texttt{Const.q\_dot\_dot} &
+柔性广义坐标及其导数 \\
+\end{longtable}
+
+\section{李群/李代数建模约定}\label{ux674eux7fa4ux674eux4ee3ux6570ux5efaux6a21ux7ea6ux5b9a}
+
+\subsection{位姿与速度}\label{ux4f4dux59ffux4e0eux901fux5ea6}
+
+柔性体截面位姿为
+
+\[
+g(X,t)=\begin{bmatrix}R(X,t)&r(X,t)\\0&1\end{bmatrix}\in SE(3),
+\]
+
+其中 \texttt{R} 为截面姿态，\texttt{r}
+为中心线位置。代码中姿态主要通过四元数传播，避免直接对旋转矩阵积分造成正交性漂移。
+
+速度采用 body twist：
+
+\[
+\eta(X,t)=\begin{bmatrix}\omega(X,t)\\v(X,t)\end{bmatrix}\in\mathbb{R}^6.
+\]
+
+wrench 采用如下顺序：
+
+\[
+F=\begin{bmatrix}\tau\\f\end{bmatrix},
+\]
+
+即前三维为力矩，后三维为力。
+
+\subsection{应变表示}\label{ux5e94ux53d8ux8868ux793a}
+
+柔性体的空间应变写为：
+
+\[
+\Xi(X,t)=\begin{bmatrix}\kappa(X,t)\\\gamma(X,t)\end{bmatrix},
+\]
+
+其中 \texttt{kappa} 是角应变/曲率，\texttt{gamma}
+是平移应变。默认项目中激活前三个角应变分量，平移应变保持基准伸长状态。
+
+降阶表示为：
+
+\[
+\Xi(X,t)=B\Phi(X,t)^Tq(t)+B_{\perp}\Xi_c+B\Xi_0.
+\]
+
+速度和加速度对应为：
+
+\[
+\dot{\Xi}(X,t)=B\Phi(X,t)^T\dot{q}(t), \qquad
+\ddot{\Xi}(X,t)=B\Phi(X,t)^T\ddot{q}(t).
+\]
+
+该部分由 \texttt{Base\_Phi.m} 构造。默认配置中三组角应变各使用 5
+个基函数，因此 \texttt{Const.dim\_base\ =\ 15}。
+
+\section{空间运动学递推}\label{ux7a7aux95f4ux8fd0ux52a8ux5b66ux9012ux63a8}
+
+核心空间递推方程如下。
+
+\subsection{姿态积分}\label{ux59ffux6001ux79efux5206}
+
+四元数沿空间坐标满足：
+
+\[
+Q'(X)=\frac{1}{2}\Omega(\Xi)Q.
+\]
+
+代码中对应函数为：
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{quaternion\_dot2}
+\item
+  \texttt{quaternion\_to\_matrice}
+\item
+  \texttt{matrice\_to\_quaternion}
+\end{itemize}
+
+\subsection{中心线积分}\label{ux4e2dux5fc3ux7ebfux79efux5206}
+
+中心线位置满足：
+
+\[
+r'(X)=R(Q)\gamma(X),
+\]
+
+对应函数为 \texttt{r\_dot}。
+
+\subsection{twist 积分}\label{twist-ux79efux5206}
+
+body twist 的空间传播方程为：
+
+\[
+\eta'=-\operatorname{ad}_{\Xi}\eta+\dot{\Xi}.
+\]
+
+twist 加速度满足：
+
+\[
+\dot{\eta}'=-\operatorname{ad}_{\Xi}\dot{\eta}+\ddot{\Xi}-\operatorname{ad}_{\dot{\Xi}}\eta.
+\]
+
+这两个方程在 \texttt{IDM\_ORIN\_spectral.m} 和 \texttt{TIDM\_spectral.m}
+中通过谱配点积分求解。
+
+\section{谱配点空间积分}\label{ux8c31ux914dux70b9ux7a7aux95f4ux79efux5206}
+
+项目中的 \texttt{integral\_spectral} 负责求解形如
+
+\[
+Y'(X)=A(X)Y(X)+b(X)
+\]
+
+的空间一阶线性系统。它使用 Chebyshev 或 Legendre 微分矩阵，将连续空间
+ODE 转化为线性代数系统。当前谱版 IDM/TIDM 默认使用：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[}\VariableTok{DX}\OperatorTok{,} \VariableTok{X\_grille}\NormalTok{] }\OperatorTok{=} \VariableTok{cheb}\NormalTok{(}\VariableTok{N\_noeuds}\OperatorTok{{-}}\FloatTok{1}\OperatorTok{,} \VariableTok{Config}\NormalTok{.}\VariableTok{L}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+优点是：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  对光滑空间场具有高阶精度；
+\item
+  同一积分器可复用到四元数、位置、速度、内力和广义力投影；
+\item
+  便于和 TIDM 的变分方程共享离散结构。
+\end{enumerate}
+
+\section{IDM
+逆动力学算法}\label{idm-ux9006ux52a8ux529bux5b66ux7b97ux6cd5}
+
+\texttt{IDM\_ORIN\_spectral} 的输入输出为：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Q\_a}\NormalTok{] }\OperatorTok{=} \VariableTok{IDM\_ORIN\_spectral}\NormalTok{(}\VariableTok{q\_0}\OperatorTok{,} \VariableTok{r\_0}\OperatorTok{,} \VariableTok{eta\_0}\OperatorTok{,} \VariableTok{time}\OperatorTok{,} \VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+其中：
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{q\_0}：根部四元数；
+\item
+  \texttt{r\_0}：根部位置；
+\item
+  \texttt{eta\_0}：根部 body twist；
+\item
+  \texttt{F0}：根部所需 wrench；
+\item
+  \texttt{Q\_a}：柔性模态广义力。
+\end{itemize}
+
+算法步骤为：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  在谱节点上计算 \texttt{Xi}、\texttt{Xi\_dot}、\texttt{Xi\_dot\_dot}。
+\item
+  沿空间正向积分
+  \texttt{QX}、\texttt{rX}、\texttt{eta\_X}、\texttt{eta\_dot\_X}。
+\item
+  调用 \texttt{Forces\_exterieur} 计算每个节点处的分布式外载荷。
+\item
+  从末端边界载荷开始反向积分内力 \texttt{Lambda\_X}。
+\item
+  将内力投影到模态空间，得到 \texttt{Q\_a}。
+\end{enumerate}
+
+内力递推方程可以写为：
+
+\[
+\Lambda' = \operatorname{ad}_{\Xi}^T\Lambda
++ M\dot{\eta} - \operatorname{ad}_{\eta}^TM\eta - \bar{F}.
+\]
+
+根部 wrench 为：
+
+\[
+F_0=-\Lambda(0).
+\]
+
+模态广义力为：
+
+\[
+Q_a=-\int_0^L \Phi(X,t)B^T\Lambda(X,t)\,dX.
+\]
+
+\section{TIDM
+切线逆动力学算法}\label{tidm-ux5207ux7ebfux9006ux52a8ux529bux5b66ux7b97ux6cd5}
+
+\texttt{TIDM\_spectral} 的接口为：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Q\_a}\OperatorTok{,} \VariableTok{J}\NormalTok{] }\OperatorTok{=} \VariableTok{TIDM\_spectral}\NormalTok{(}\VariableTok{qn\_0}\OperatorTok{,}\VariableTok{rn\_0}\OperatorTok{,}\VariableTok{q\_0}\OperatorTok{,}\VariableTok{r\_0}\OperatorTok{,}\VariableTok{eta\_0}\OperatorTok{,}\VariableTok{eta\_dot\_0}\OperatorTok{,}\VariableTok{a}\OperatorTok{,}\VariableTok{b}\OperatorTok{,}\VariableTok{time}\OperatorTok{,}\VariableTok{Const}\OperatorTok{,}\VariableTok{Config}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+其目标是计算隐式积分残差关于柔性广义坐标的雅可比矩阵。算法先执行名义 IDM
+通道，然后对每个广义坐标方向构造扰动：
+
+\[
+\delta q=e_i.
+\]
+
+对应的应变扰动为：
+
+\[
+\delta\Xi=B\Phi^T\delta q.
+\]
+
+随后积分变分方程，依次得到：
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Delta\_psi\_X}：截面位姿扰动；
+\item
+  \texttt{Delta\_eta\_X}：twist 扰动；
+\item
+  \texttt{Delta\_eta\_dot\_X}：twist 加速度扰动；
+\item
+  \texttt{Delta\_Lambda\_X}：内力扰动；
+\item
+  \texttt{Delta\_Qa}：广义力扰动。
+\end{itemize}
+
+每一列 \texttt{Delta\_Qa} 被拼接为最终雅可比：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{Jee} \OperatorTok{=}\NormalTok{ [}\VariableTok{Jee}\OperatorTok{,} \VariableTok{Delta\_Qa}\NormalTok{]}\OperatorTok{;}
+\VariableTok{J} \OperatorTok{=} \VariableTok{Jee}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+该解析切线模型相对于数值差分具有更好的结构一致性，也更适合用于隐式积分、模型预测控制或后续轨迹优化。
+
+\section{隐式 Newmark-Newton
+时间积分}\label{ux9690ux5f0f-newmark-newton-ux65f6ux95f4ux79efux5206}
+
+时间积分由 \texttt{Time\_integration\_Newton\_beam\_released\_spectral}
+实现。Newmark 参数为：
+
+\[
+\beta=\frac{1}{4},\qquad\gamma=\frac{1}{2}.
+\]
+
+预测步为：
+
+\[
+q_{n+1}^{(0)}=q_n+h\dot{q}_n+\left(\frac{1}{2}-\beta\right)h^2\ddot{q}_n,
+\]
+
+\[
+\dot{q}_{n+1}^{(0)}=\dot{q}_n+(1-\gamma)h\ddot{q}_n.
+\]
+
+切线模型中的系数为：
+
+\[
+a=\frac{\gamma}{\beta h},\qquad b=\frac{1}{\beta h^2}.
+\]
+
+Newton 修正满足：
+
+\[
+\Delta q =(-J-aD-K)^{-1}r_q,
+\]
+
+并更新：
+
+\[
+q_{n+1}^{(k+1)}=q_{n+1}^{(k)}+\Delta q,
+\]
+
+\[
+\dot{q}_{n+1}^{(k+1)}=\dot{q}_{n+1}^{(k)}+\frac{\gamma}{\beta h}\Delta q,
+\]
+
+\[
+\ddot{q}_{n+1}^{(k+1)}=\ddot{q}_{n+1}^{(k)}+\frac{1}{\beta h^2}\Delta q.
+\]
+
+整理版代码加入了：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{Config}\NormalTok{.}\VariableTok{NewtonTol} \OperatorTok{=} \FloatTok{1e{-}6}\OperatorTok{;}
+\VariableTok{Config}\NormalTok{.}\VariableTok{MaxNewtonIterations} \OperatorTok{=} \FloatTok{50}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+用于防止 Newton 迭代无上限运行。
+
+\section{外载荷与流固耦合项}\label{ux5916ux8f7dux8377ux4e0eux6d41ux56faux8026ux5408ux9879}
+
+\texttt{Forces\_exterieur.m}
+实现了分布式外载荷。当前保留的主要流体项为内部流速引起的惯性项。
+
+分布式流体力近似为：
+
+\[
+f_{fluid}=-\rho_{fluid,L}\left(\dot{U}e_1+2\hat{\omega}_bUe_1+\hat{k}U^2e_1\right).
+\]
+
+分布式流体力矩近似为：
+
+\[
+\tau_{fluid}=-U\left(2J_f\dot{k}+J_f(\hat{\omega}_bk)+\hat{\omega}_bJ_fk+\hat{k}J_f\omega_b\right).
+\]
+
+最终 wrench 密度为：
+
+\[
+\bar{F}=\begin{bmatrix}\tau_{fluid}\\f_{fluid}+R^Tf_g\end{bmatrix}.
+\]
+
+默认情况下
+\texttt{Const.Gamma\_g\ =\ 0}，因此重力项被关闭，符合原始上传代码中的设置。
+
+\section{对原始代码的工程化修改}\label{ux5bf9ux539fux59cbux4ee3ux7801ux7684ux5de5ux7a0bux5316ux4feeux6539}
+
+本次整理为了适合 GitHub 展示和求职项目包装，做了以下工程化改动：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{目录重组}：将脚本集合整理为
+  \texttt{src/}、\texttt{config/}、\texttt{examples/}、\texttt{tests/}、\texttt{docs/}。
+\item
+  \textbf{参数函数化}：将原脚本参数整理为
+  \texttt{beam\_release\_parameters.m}，避免运行时污染 workspace。
+\item
+  \textbf{路径管理}：新增 \texttt{startup\_flexid.m}，统一管理 MATLAB
+  path。
+\item
+  \textbf{移除硬编码路径}：原时间积分函数中存在 \texttt{D:/...}
+  写文件路径，整理版将其移出核心代码路径。
+\item
+  \textbf{Newton 安全机制}：新增
+  \texttt{Config.MaxNewtonIterations}，避免迭代不收敛时无限循环。
+\item
+  \textbf{冒烟测试}：新增李群工具与默认模型维度测试。
+\item
+  \textbf{展示文档}：新增 README、API
+  Reference、Architecture、技术文档、License、Citation 和 GitHub
+  Actions。
+\end{enumerate}
+
+\section{与机器人岗位的匹配点}\label{ux4e0eux673aux5668ux4ebaux5c97ux4f4dux7684ux5339ux914dux70b9}
+
+该项目可在简历或面试中强调以下能力：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+能力方向
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+项目证据
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+李群机器人建模 & SO(3)/SE(3) 指数映射、对数映射、adjoint、twist/wrench
+变换 \\
+多体系统动力学 & IDM 前向/后向空间递推、内部 wrench 积分 \\
+柔性机器人/连续体机器人 & Cosserat rod 应变降阶建模与中心线重构 \\
+数值优化与线性化 & TIDM 解析切线模型和 Newton 迭代 \\
+物理仿真工程 & Newmark 隐式积分、谱配点、流固耦合外载荷 \\
+软件工程 & GitHub 库结构、文档、示例、测试、CI、参数封装 \\
+\end{longtable}
+
+\section{后续建议}\label{ux540eux7eedux5efaux8bae}
+
+为了进一步增强 GitHub 项目质量，建议继续补充：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  TIDM 雅可比与有限差分雅可比的自动验证脚本；
+\item
+  不同内部流速下的稳定性分析示例；
+\item
+  多种载荷模型的配置化开关；
+\item
+  面向连续体机器人或柔性机械臂的示例；
+\item
+  MATLAB class 封装，例如
+  \texttt{FlexibleCosseratRod}、\texttt{NewmarkTIDMIntegrator}；
+\item
+  性能 profiling 与谱节点数收敛性分析。
+\end{enumerate}
+
+\section{结论}\label{ux7ed3ux8bba}
+
+该项目的核心技术含量集中在李群/李代数建模、柔性体逆动力学、切线线性化和隐式数值积分。整理后的
+GitHub
+版本不仅可以复现实验仿真，还能够清晰展示机器人动力学、数值算法和工程化代码组织能力，适合作为机器人建模、动力学仿真、控制算法或软体/连续体机器人方向的求职作品集项目。
+
+\section{面向机器人动力学库的扩展用法}\label{ux9762ux5411ux673aux5668ux4ebaux52a8ux529bux5b66ux5e93ux7684ux6269ux5c55ux7528ux6cd5}
+
+本节总结本次扩展后的推荐用法。扩展目标是把原始柔性系统研究代码进一步整理为一个可复用的机器人多体运动学/动力学库：底层保留
+\texttt{SE(3)} / \texttt{se(3)} 李群工具和谱积分 IDM/TIDM
+核心，上层提供配置化载荷、有限差分验证、连续体机器人示例和 MATLAB class
+封装。这样其他刚柔耦合机器人、连续体机械臂、柔性连杆机器人也可以复用同一套坐标变换、递推动力学和切线线性化函数。
+
+\subsection{新增目录与文件}\label{ux65b0ux589eux76eeux5f55ux4e0eux6587ux4ef6}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{src/}
+\NormalTok{|{-}{-} robotics/             \# 面向机器人用户的常用 SE(3)/se(3) 坐标变换包装函数}
+\NormalTok{|{-}{-} api/                  \# 简洁入口：flexid\_idm, flexid\_tidm, flexid\_validate\_tidm}
+\NormalTok{|{-}{-} classes/              \# FlexibleCosseratRod, NewmarkTIDMIntegrator}
+\NormalTok{|{-}{-} validation/           \# TIDM 解析雅可比 vs 有限差分雅可比验证}
+\NormalTok{|{-}{-} loads/                \# 配置化外载荷模型}
+\NormalTok{config/}
+\NormalTok{|{-}{-} load\_model\_presets.m  \# vacuum/gravity/fluid/continuum\_arm 等载荷预设}
+\NormalTok{|{-}{-} continuum\_arm\_parameters.m}
+\NormalTok{examples/}
+\NormalTok{|{-}{-} validate\_tidm\_jacobian\_demo.m}
+\NormalTok{|{-}{-} run\_continuum\_arm\_demo.m}
+\NormalTok{tests/}
+\NormalTok{|{-}{-} test\_tidm\_jacobian\_fd.m}
+\NormalTok{|{-}{-} test\_robotics\_wrappers.m}
+\NormalTok{|{-}{-} test\_load\_model\_presets.m}
+\NormalTok{|{-}{-} test\_class\_api\_smoke.m}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{推荐的三层 API}\label{ux63a8ux8350ux7684ux4e09ux5c42-api}
+
+项目现在可以按三层方式使用。
+
+第一层是底层函数，适合研究和调试：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{startup\_flexid}
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{] }\OperatorTok{=} \VariableTok{beam\_release\_parameters}\NormalTok{(}\SpecialStringTok{\textquotesingle{}dt\textquotesingle{}}\OperatorTok{,}\FloatTok{0.01}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tFinal\textquotesingle{}}\OperatorTok{,}\FloatTok{0.1}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Kee}\OperatorTok{,} \VariableTok{Dee}\NormalTok{] }\OperatorTok{=} \VariableTok{compute\_elastic\_gains}\NormalTok{(}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\OperatorTok{,} \FloatTok{0}\NormalTok{)}\OperatorTok{;}
+
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Q\_a}\NormalTok{] }\OperatorTok{=} \VariableTok{IDM\_ORIN\_spectral}\NormalTok{(}\VariableTok{Const}\NormalTok{.}\VariableTok{q\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{r\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{eta\_0}\OperatorTok{,} \FloatTok{0}\OperatorTok{,} \VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{)}\OperatorTok{;}
+\VariableTok{Beta} \OperatorTok{=} \FloatTok{1}\OperatorTok{/}\FloatTok{4}\OperatorTok{;} \VariableTok{Gamma} \OperatorTok{=} \FloatTok{1}\OperatorTok{/}\FloatTok{2}\OperatorTok{;}
+\VariableTok{a} \OperatorTok{=} \VariableTok{Gamma}\OperatorTok{/}\NormalTok{(}\VariableTok{Beta}\OperatorTok{*}\VariableTok{Config}\NormalTok{.}\VariableTok{dt}\NormalTok{)}\OperatorTok{;}
+\VariableTok{b} \OperatorTok{=} \FloatTok{1}\OperatorTok{/}\NormalTok{(}\VariableTok{Beta}\OperatorTok{*}\VariableTok{Config}\NormalTok{.}\VariableTok{dt}\OperatorTok{\^{}}\FloatTok{2}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Q\_a}\OperatorTok{,} \VariableTok{J}\NormalTok{] }\OperatorTok{=} \VariableTok{TIDM\_spectral}\NormalTok{(}\VariableTok{Const}\NormalTok{.}\VariableTok{q\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{r\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{q\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{r\_0}\OperatorTok{,} \OperatorTok{...}
+    \VariableTok{Const}\NormalTok{.}\VariableTok{eta\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{eta\_dot\_0}\OperatorTok{,} \VariableTok{a}\OperatorTok{,} \VariableTok{b}\OperatorTok{,} \VariableTok{Config}\NormalTok{.}\VariableTok{dt}\OperatorTok{,} \VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+第二层是函数式机器人 API，适合其他项目直接调用：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{startup\_flexid}
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{] }\OperatorTok{=} \VariableTok{continuum\_arm\_parameters}\NormalTok{(}\SpecialStringTok{\textquotesingle{}length\textquotesingle{}}\OperatorTok{,}\FloatTok{0.6}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}gravity\textquotesingle{}}\OperatorTok{,}\FloatTok{9.81}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Q\_a}\NormalTok{] }\OperatorTok{=} \VariableTok{flexid\_idm}\NormalTok{(}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\OperatorTok{,} \SpecialStringTok{\textquotesingle{}time\textquotesingle{}}\OperatorTok{,} \FloatTok{0.0}\NormalTok{)}\OperatorTok{;}
+\VariableTok{result} \OperatorTok{=} \VariableTok{flexid\_validate\_tidm}\NormalTok{(}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\OperatorTok{,} \SpecialStringTok{\textquotesingle{}epsilon\textquotesingle{}}\OperatorTok{,}\FloatTok{1e{-}6}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tolerance\textquotesingle{}}\OperatorTok{,}\FloatTok{1e{-}2}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+第三层是 MATLAB class API，适合封装到机器人仿真、控制或优化工程中：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{startup\_flexid}
+\VariableTok{rod} \OperatorTok{=} \VariableTok{FlexibleCosseratRod}\NormalTok{.}\VariableTok{continuumArm}\NormalTok{(}\SpecialStringTok{\textquotesingle{}length\textquotesingle{}}\OperatorTok{,}\FloatTok{0.6}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tipForce\textquotesingle{}}\OperatorTok{,}\NormalTok{[}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;{-}}\FloatTok{0.5}\NormalTok{])}\OperatorTok{;}
+\VariableTok{rod} \OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{withLoadPreset}\NormalTok{(}\SpecialStringTok{\textquotesingle{}continuum\_arm\textquotesingle{}}\NormalTok{)}\OperatorTok{;}
+
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Q\_a}\NormalTok{] }\OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{inverseDynamics}\NormalTok{(}\FloatTok{0.0}\NormalTok{)}\OperatorTok{;}
+
+\VariableTok{integrator} \OperatorTok{=} \VariableTok{NewmarkTIDMIntegrator}\NormalTok{(}\VariableTok{rod}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{a}\OperatorTok{,}\VariableTok{b}\NormalTok{] }\OperatorTok{=} \VariableTok{integrator}\NormalTok{.}\VariableTok{tangentCoefficients}\NormalTok{()}\OperatorTok{;}
+\NormalTok{[}\OperatorTok{\textasciitilde{},\textasciitilde{},}\VariableTok{J}\NormalTok{] }\OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{tangentInverseDynamics}\NormalTok{(}\VariableTok{a}\OperatorTok{,}\VariableTok{b}\OperatorTok{,}\VariableTok{rod}\NormalTok{.}\VariableTok{Config}\NormalTok{.}\VariableTok{dt}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+三层 API
+调用的是同一套底层算法，因此结果可互相验证。推荐在论文/算法开发阶段用底层函数，在机器人软件工程阶段用
+class API。
+
+\section{TIDM
+雅可比与有限差分自动验证}\label{tidm-ux96c5ux53efux6bd4ux4e0eux6709ux9650ux5deeux5206ux81eaux52a8ux9a8cux8bc1}
+
+\subsection{背景}\label{ux80ccux666f}
+
+\texttt{TIDM\_spectral} 返回的 \texttt{J} 是隐式 Newmark-Newton
+迭代中的解析切线矩阵。它不是简单的
+\texttt{partial\ Q\_a\ /\ partial\ q}，而是包含 Newmark
+约束下速度和加速度随新一步坐标变化的切线关系：
+
+\[
+\delta \dot q = a\,\delta q, \qquad
+\delta \ddot q = b\,\delta q,
+\]
+
+其中
+
+\[
+a=\frac{\Gamma}{\Beta h}, \qquad b=\frac{1}{\Beta h^2}.
+\]
+
+因此有限差分验证时不能只扰动 \texttt{Const.q}，还必须同步扰动：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{Const\_plus}\NormalTok{.}\VariableTok{q}         \OperatorTok{=} \VariableTok{Const}\NormalTok{.}\VariableTok{q}         \OperatorTok{+} \VariableTok{eps}\OperatorTok{*}\VariableTok{e\_i}\OperatorTok{;}
+\VariableTok{Const\_plus}\NormalTok{.}\VariableTok{q\_dot}     \OperatorTok{=} \VariableTok{Const}\NormalTok{.}\VariableTok{q\_dot}     \OperatorTok{+} \VariableTok{a}\OperatorTok{*}\VariableTok{eps}\OperatorTok{*}\VariableTok{e\_i}\OperatorTok{;}
+\VariableTok{Const\_plus}\NormalTok{.}\VariableTok{q\_dot\_dot} \OperatorTok{=} \VariableTok{Const}\NormalTok{.}\VariableTok{q\_dot\_dot} \OperatorTok{+} \VariableTok{b}\OperatorTok{*}\VariableTok{eps}\OperatorTok{*}\VariableTok{e\_i}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+新增函数 \texttt{finite\_difference\_tidm\_jacobian} 和
+\texttt{validate\_tidm\_jacobian\_fd}
+正是按照这个规则构造有限差分参考矩阵。
+
+\subsection{自动验证脚本}\label{ux81eaux52a8ux9a8cux8bc1ux811aux672c}
+
+运行：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{startup\_flexid}
+\VariableTok{run} \VariableTok{examples}\OperatorTok{/}\VariableTok{validate\_tidm\_jacobian\_demo}\NormalTok{.}\VariableTok{m}
+\end{Highlighting}
+\end{Shaded}
+
+或者直接调用：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{] }\OperatorTok{=} \VariableTok{beam\_release\_parameters}\NormalTok{(}\SpecialStringTok{\textquotesingle{}dt\textquotesingle{}}\OperatorTok{,}\FloatTok{0.01}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tFinal\textquotesingle{}}\OperatorTok{,}\FloatTok{0.02}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}UFluid\textquotesingle{}}\OperatorTok{,}\FloatTok{2.0}\NormalTok{)}\OperatorTok{;}
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}fluid\_transport\textquotesingle{}}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Kee}\OperatorTok{,} \VariableTok{Dee}\NormalTok{] }\OperatorTok{=} \VariableTok{compute\_elastic\_gains}\NormalTok{(}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\OperatorTok{,} \FloatTok{0}\NormalTok{)}\OperatorTok{;}
+
+\VariableTok{Beta} \OperatorTok{=} \FloatTok{1}\OperatorTok{/}\FloatTok{4}\OperatorTok{;} \VariableTok{Gamma} \OperatorTok{=} \FloatTok{1}\OperatorTok{/}\FloatTok{2}\OperatorTok{;}
+\VariableTok{a} \OperatorTok{=} \VariableTok{Gamma}\OperatorTok{/}\NormalTok{(}\VariableTok{Beta}\OperatorTok{*}\VariableTok{Config}\NormalTok{.}\VariableTok{dt}\NormalTok{)}\OperatorTok{;}
+\VariableTok{b} \OperatorTok{=} \FloatTok{1}\OperatorTok{/}\NormalTok{(}\VariableTok{Beta}\OperatorTok{*}\VariableTok{Config}\NormalTok{.}\VariableTok{dt}\OperatorTok{\^{}}\FloatTok{2}\NormalTok{)}\OperatorTok{;}
+
+\VariableTok{result} \OperatorTok{=} \VariableTok{validate\_tidm\_jacobian\_fd}\NormalTok{(}\VariableTok{Const}\NormalTok{.}\VariableTok{q\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{r\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{q\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{r\_0}\OperatorTok{,} \OperatorTok{...}
+    \VariableTok{Const}\NormalTok{.}\VariableTok{eta\_0}\OperatorTok{,} \VariableTok{Const}\NormalTok{.}\VariableTok{eta\_dot\_0}\OperatorTok{,} \VariableTok{a}\OperatorTok{,} \VariableTok{b}\OperatorTok{,} \VariableTok{Config}\NormalTok{.}\VariableTok{dt}\OperatorTok{,} \VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\OperatorTok{,} \OperatorTok{...}
+    \SpecialStringTok{\textquotesingle{}epsilon\textquotesingle{}}\OperatorTok{,} \FloatTok{1e{-}6}\OperatorTok{,} \SpecialStringTok{\textquotesingle{}tolerance\textquotesingle{}}\OperatorTok{,} \FloatTok{1e{-}2}\OperatorTok{,} \SpecialStringTok{\textquotesingle{}verbose\textquotesingle{}}\OperatorTok{,} \VariableTok{true}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{result} 的主要字段包括：
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+字段 & 含义 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{result.passed} & 是否低于给定相对误差阈值 \\
+\texttt{result.J\_tidm} & TIDM 解析雅可比 \\
+\texttt{result.J\_fd} & 有限差分雅可比 \\
+\texttt{result.abs\_error\_fro} & Frobenius 绝对误差 \\
+\texttt{result.rel\_error\_fro} & Frobenius 相对误差 \\
+\texttt{result.max\_abs\_error} & 元素级最大绝对误差 \\
+\end{longtable}
+
+轻量测试默认不会运行完整有限差分验证，因为它需要多次调用谱积分
+IDM。若要在本地或 CI 中启用：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{setenv}\NormalTok{(}\SpecialStringTok{\textquotesingle{}RUN\_EXPENSIVE\_TESTS\textquotesingle{}}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}1\textquotesingle{}}\NormalTok{)}
+\VariableTok{run\_all\_tests}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{工程意义}\label{ux5de5ux7a0bux610fux4e49}
+
+这个验证脚本可以作为修改以下模块后的回归测试：
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{TIDM\_spectral.m} 中的变分方程；
+\item
+  \texttt{Forces\_exterieur.m} 与 \texttt{evaluate\_external\_loads.m}
+  中的外载荷模型；
+\item
+  \texttt{Base\_Phi.m} 中的应变基函数；
+\item
+  \texttt{integral\_spectral.m} / \texttt{cheb.m} 中的空间离散方式；
+\item
+  Newmark 参数 \texttt{Beta}、\texttt{Gamma} 或时间步长 \texttt{dt}。
+\end{itemize}
+
+对机器人岗位展示而言，这体现了对解析雅可比、数值线性化和隐式积分稳定性的工程验证能力。
+
+\section{多种载荷模型的配置化开关}\label{ux591aux79cdux8f7dux8377ux6a21ux578bux7684ux914dux7f6eux5316ux5f00ux5173}
+
+原始代码中外载荷直接写在 \texttt{Forces\_exterieur.m}
+内。现在该函数保留原接口，但内部委托给：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{evaluate\_external\_loads}\NormalTok{(}\VariableTok{X}\OperatorTok{,}\VariableTok{q}\OperatorTok{,}\VariableTok{r}\OperatorTok{,}\VariableTok{eta}\OperatorTok{,}\VariableTok{Const}\OperatorTok{,}\VariableTok{Config}\OperatorTok{,}\VariableTok{eta\_dot}\OperatorTok{,}\VariableTok{Xi}\OperatorTok{,}\VariableTok{Xi\_dot}\OperatorTok{,}\VariableTok{time}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+载荷由 \texttt{Config.LoadModels} 控制。推荐使用预设：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}vacuum\textquotesingle{}}\NormalTok{)}\OperatorTok{;}          \CommentTok{\% 无外载荷}
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}gravity\_only\textquotesingle{}}\NormalTok{)}\OperatorTok{;}    \CommentTok{\% 仅重力}
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}fluid\_transport\textquotesingle{}}\NormalTok{)}\OperatorTok{;} \CommentTok{\% 原柔性管道流体输运载荷}
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}fluid\_pressure\textquotesingle{}}\NormalTok{)}\OperatorTok{;}  \CommentTok{\% 流体输运 + 压力梯度}
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}continuum\_arm\textquotesingle{}}\NormalTok{)}\OperatorTok{;}   \CommentTok{\% 连续体机械臂：重力 + 末端载荷，无内部流体}
+\end{Highlighting}
+\end{Shaded}
+
+底层结构体可进一步覆盖：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{loads} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}continuum\_arm\textquotesingle{}}\NormalTok{)}\OperatorTok{;}
+\VariableTok{loads}\NormalTok{.}\VariableTok{linearDrag}\NormalTok{.}\VariableTok{enabled} \OperatorTok{=} \VariableTok{true}\OperatorTok{;}
+\VariableTok{loads}\NormalTok{.}\VariableTok{linearDrag}\NormalTok{.}\VariableTok{coefficient} \OperatorTok{=}\NormalTok{ [}\FloatTok{0.01}\OperatorTok{;}\FloatTok{0.01}\OperatorTok{;}\FloatTok{0.01}\OperatorTok{;}\FloatTok{0.05}\OperatorTok{;}\FloatTok{0.05}\OperatorTok{;}\FloatTok{0.05}\NormalTok{]}\OperatorTok{;}
+\VariableTok{loads}\NormalTok{.}\VariableTok{quadraticDrag}\NormalTok{.}\VariableTok{enabled} \OperatorTok{=} \VariableTok{true}\OperatorTok{;}
+\VariableTok{loads}\NormalTok{.}\VariableTok{quadraticDrag}\NormalTok{.}\VariableTok{coefficient} \OperatorTok{=} \FloatTok{0.02}\OperatorTok{*}\VariableTok{ones}\NormalTok{(}\FloatTok{6}\OperatorTok{,}\FloatTok{1}\NormalTok{)}\OperatorTok{;}
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{loads}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+当前支持的载荷族如下：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+载荷族
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+字段
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+说明
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+重力 & \texttt{loads.gravity.enabled} &
+将世界坐标重力转换到材料坐标系 \\
+内部流体 & \texttt{loads.internalFluid.enabled} &
+柔性管道内部流动产生的惯性/输运项 \\
+压力梯度 & \texttt{loads.internalFluid.pressureGradient} & Darcy
+摩擦和压力项 \\
+完整附加质量 & \texttt{loads.internalFluid.fullBodyAddedMass} & 可选的
+\texttt{v\_dot\ +\ omega\ x\ v} 平动附加质量项 \\
+末端载荷 & \texttt{loads.endpointForce.enabled} & 将 \texttt{Const.F1}
+映射为末端边界 wrench \\
+线性阻尼 & \texttt{loads.linearDrag.enabled} & 分布式
+\texttt{-diag(c)\ eta} \\
+二次阻尼 & \texttt{loads.quadraticDrag.enabled} & 分布式
+\texttt{-diag(c)\textbar{}eta\textbar{}eta} \\
+自定义载荷 & \texttt{loads.custom.enabled} & 用户函数句柄返回任意分布式
+wrench \\
+\end{longtable}
+
+自定义载荷函数签名为：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[}\VariableTok{wrench}\OperatorTok{,} \VariableTok{wrenchPrime}\NormalTok{] }\OperatorTok{=} \VariableTok{my\_load}\NormalTok{(}\VariableTok{X}\OperatorTok{,}\VariableTok{q}\OperatorTok{,}\VariableTok{r}\OperatorTok{,}\VariableTok{eta}\OperatorTok{,}\VariableTok{Const}\OperatorTok{,}\VariableTok{Config}\OperatorTok{,}\VariableTok{eta\_dot}\OperatorTok{,}\VariableTok{Xi}\OperatorTok{,}\VariableTok{Xi\_dot}\OperatorTok{,}\VariableTok{time}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+其中 \texttt{wrench} 采用 \texttt{{[}moment;\ force{]}}
+顺序，且位于材料/body 坐标系。
+
+\section{连续体机器人与柔性机械臂示例}\label{ux8fdeux7eedux4f53ux673aux5668ux4ebaux4e0eux67d4ux6027ux673aux68b0ux81c2ux793aux4f8b}
+
+新增参数构造器：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{] }\OperatorTok{=} \VariableTok{continuum\_arm\_parameters}\NormalTok{(}\SpecialStringTok{\textquotesingle{}length\textquotesingle{}}\OperatorTok{,}\FloatTok{0.6}\OperatorTok{,} \OperatorTok{...}
+    \SpecialStringTok{\textquotesingle{}gravity\textquotesingle{}}\OperatorTok{,}\FloatTok{9.81}\OperatorTok{,} \OperatorTok{...}
+    \SpecialStringTok{\textquotesingle{}tipForce\textquotesingle{}}\OperatorTok{,}\NormalTok{[}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;{-}}\FloatTok{0.5}\NormalTok{]}\OperatorTok{,} \OperatorTok{...}
+    \SpecialStringTok{\textquotesingle{}initialBendAmplitude\textquotesingle{}}\OperatorTok{,}\FloatTok{0.06}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+该构造器复用 Cosserat rod 降阶模型，但关闭内部流体项，启用重力和末端
+wrench，更接近连续体机械臂/柔性连杆的应用场景。
+
+运行示例：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{startup\_flexid}
+\VariableTok{run} \VariableTok{examples}\OperatorTok{/}\VariableTok{run\_continuum\_arm\_demo}\NormalTok{.}\VariableTok{m}
+\end{Highlighting}
+\end{Shaded}
+
+示例会执行：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  构造连续体机械臂参数；
+\item
+  调用 \texttt{FlexibleCosseratRod.inverseDynamics} 计算根部 wrench
+  和广义力；
+\item
+  调用 \texttt{TIDM\_spectral} 计算切线雅可比；
+\item
+  使用 \texttt{Forward\_eta} 重构中心线并绘制三维形状。
+\end{enumerate}
+
+这种示例更适合 GitHub 求职展示，因为它把项目从单一柔性管道 benchmark
+扩展为通用的柔性机器人动力学框架。
+
+\section{MATLAB class 封装}\label{matlab-class-ux5c01ux88c5}
+
+\subsection{\texorpdfstring{\texttt{FlexibleCosseratRod}}{FlexibleCosseratRod}}\label{flexiblecosseratrod}
+
+该类位于：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{src/classes/FlexibleCosseratRod.m}
+\end{Highlighting}
+\end{Shaded}
+
+典型用法：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{rod} \OperatorTok{=} \VariableTok{FlexibleCosseratRod}\NormalTok{.}\VariableTok{fromBeamRelease}\NormalTok{(}\SpecialStringTok{\textquotesingle{}dt\textquotesingle{}}\OperatorTok{,}\FloatTok{0.01}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tFinal\textquotesingle{}}\OperatorTok{,}\FloatTok{0.2}\NormalTok{)}\OperatorTok{;}
+\VariableTok{rod} \OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{withLoadPreset}\NormalTok{(}\SpecialStringTok{\textquotesingle{}fluid\_transport\textquotesingle{}}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Q\_a}\NormalTok{] }\OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{inverseDynamics}\NormalTok{(}\FloatTok{0.0}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+连续体机械臂用法：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{rod} \OperatorTok{=} \VariableTok{FlexibleCosseratRod}\NormalTok{.}\VariableTok{continuumArm}\NormalTok{(}\SpecialStringTok{\textquotesingle{}length\textquotesingle{}}\OperatorTok{,}\FloatTok{0.6}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tipForce\textquotesingle{}}\OperatorTok{,}\NormalTok{[}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;}\FloatTok{0}\OperatorTok{;{-}}\FloatTok{0.5}\NormalTok{])}\OperatorTok{;}
+\VariableTok{rod} \OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{setState}\NormalTok{(}\VariableTok{rod}\NormalTok{.}\VariableTok{Const}\NormalTok{.}\VariableTok{q}\OperatorTok{,} \VariableTok{zeros}\NormalTok{(}\VariableTok{rod}\NormalTok{.}\VariableTok{Const}\NormalTok{.}\VariableTok{dim\_base}\OperatorTok{,}\FloatTok{1}\NormalTok{)}\OperatorTok{,} \VariableTok{zeros}\NormalTok{(}\VariableTok{rod}\NormalTok{.}\VariableTok{Const}\NormalTok{.}\VariableTok{dim\_base}\OperatorTok{,}\FloatTok{1}\NormalTok{))}\OperatorTok{;}
+\NormalTok{[}\VariableTok{X}\OperatorTok{,} \VariableTok{state}\NormalTok{] }\OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{reconstructShape}\NormalTok{(}\FloatTok{0.0}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+主要方法：
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+方法 & 作用 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{fromBeamRelease} & 构造原始柔性管道 benchmark \\
+\texttt{continuumArm} & 构造连续体机器人/柔性机械臂模型 \\
+\texttt{setState} & 设置 \texttt{q/q\_dot/q\_dot\_dot} \\
+\texttt{setBaseState} & 设置根部四元数、位置、twist \\
+\texttt{setLoadModels} / \texttt{withLoadPreset} & 设置外载荷模型 \\
+\texttt{inverseDynamics} & 调用 \texttt{IDM\_ORIN\_spectral} \\
+\texttt{tangentInverseDynamics} & 调用 \texttt{TIDM\_spectral} \\
+\texttt{validateTangentJacobian} & 调用有限差分验证脚本 \\
+\texttt{reconstructShape} & 调用 \texttt{Forward\_eta} 重构中心线 \\
+\texttt{simulate} & 调用 Newmark-Newton 时间积分 \\
+\end{longtable}
+
+\subsection{\texorpdfstring{\texttt{NewmarkTIDMIntegrator}}{NewmarkTIDMIntegrator}}\label{newmarktidmintegrator}
+
+该类位于：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{src/classes/NewmarkTIDMIntegrator.m}
+\end{Highlighting}
+\end{Shaded}
+
+典型用法：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{rod} \OperatorTok{=} \VariableTok{FlexibleCosseratRod}\NormalTok{.}\VariableTok{fromBeamRelease}\NormalTok{(}\SpecialStringTok{\textquotesingle{}dt\textquotesingle{}}\OperatorTok{,}\FloatTok{0.01}\OperatorTok{,}\SpecialStringTok{\textquotesingle{}tFinal\textquotesingle{}}\OperatorTok{,}\FloatTok{0.1}\NormalTok{)}\OperatorTok{;}
+\VariableTok{integrator} \OperatorTok{=} \VariableTok{NewmarkTIDMIntegrator}\NormalTok{(}\VariableTok{rod}\OperatorTok{,} \SpecialStringTok{\textquotesingle{}Tolerance\textquotesingle{}}\OperatorTok{,}\FloatTok{1e{-}6}\OperatorTok{,} \SpecialStringTok{\textquotesingle{}MaxNewtonIterations\textquotesingle{}}\OperatorTok{,}\FloatTok{30}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{a}\OperatorTok{,}\VariableTok{b}\NormalTok{] }\OperatorTok{=} \VariableTok{integrator}\NormalTok{.}\VariableTok{tangentCoefficients}\NormalTok{()}\OperatorTok{;}
+\VariableTok{result} \OperatorTok{=} \VariableTok{integrator}\NormalTok{.}\VariableTok{simulate}\NormalTok{()}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+主要方法：
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+方法 & 作用 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tangentCoefficients} & 返回 Newmark/TIDM 中的 \texttt{a,b} \\
+\texttt{updateKinematics} & 根据 \texttt{q\_\{n+1\}} 更新
+\texttt{q\_dot/q\_dot\_dot} \\
+\texttt{simulate} & 执行完整时间积分 \\
+\texttt{validateTangentJacobian} & 对当前模型执行 TIDM 有限差分验证 \\
+\end{longtable}
+
+\section{常用坐标变换与李群李代数函数整理}\label{ux5e38ux7528ux5750ux6807ux53d8ux6362ux4e0eux674eux7fa4ux674eux4ee3ux6570ux51fdux6570ux6574ux7406}
+
+为了让其他多体机器人也能复用本项目，新增 \texttt{src/robotics}
+包装了一组命名更直观的函数。这些函数内部调用原始 \texttt{src/liegroups}
+实现，保持数学约定一致。
+
+\subsection{SO(3) 基础}\label{so3-ux57faux7840}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+函数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+说明
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{flexid\_hat3(w)} & 三维向量到反对称矩阵，满足
+\texttt{hat(w)*v\ =\ cross(w,v)} \\
+\texttt{flexid\_vee3(S)} & \texttt{hat3} 的逆映射 \\
+\texttt{Exp\_SO3\_(theta)} & 原始 SO(3) 指数映射 \\
+\texttt{Log\_SO3\_(R)} & 原始 SO(3) 对数映射 \\
+\texttt{flexid\_quat\_to\_rot(q)} & scalar-first 四元数
+\texttt{{[}q0\ q1\ q2\ q3{]}} 到旋转矩阵 \\
+\texttt{flexid\_rot\_to\_quat(R)} & 旋转矩阵到 scalar-first 四元数 \\
+\end{longtable}
+
+示例：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{w} \OperatorTok{=}\NormalTok{ [}\FloatTok{0.1}\OperatorTok{;} \OperatorTok{{-}}\FloatTok{0.2}\OperatorTok{;} \FloatTok{0.05}\NormalTok{]}\OperatorTok{;}
+\VariableTok{R} \OperatorTok{=} \VariableTok{Exp\_SO3\_}\NormalTok{(}\VariableTok{w}\NormalTok{)}\OperatorTok{;}
+\VariableTok{w\_back} \OperatorTok{=} \VariableTok{Log\_SO3\_}\NormalTok{(}\VariableTok{R}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{SE(3) 与 twist}\label{se3-ux4e0e-twist}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+函数 & 说明 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{flexid\_hat6(xi)} & 6D twist/strain \texttt{{[}omega;\ v{]}} 到
+\texttt{se(3)} 矩阵 \\
+\texttt{flexid\_vee6(Xi\_hat)} & \texttt{hat6} 的逆映射 \\
+\texttt{flexid\_expSE3(xi)} & \texttt{se(3)} 指数映射到 4x4 齐次变换 \\
+\texttt{flexid\_logSE3(g)} & \texttt{SE(3)} 对数映射到 6D 向量 \\
+\texttt{flexid\_make\_transform(R,r)} & 由 \texttt{R,r} 构造齐次矩阵 \\
+\texttt{flexid\_split\_transform(g)} & 从齐次矩阵拆出 \texttt{R,r} \\
+\texttt{flexid\_adjointSE3(g)} & 计算 \texttt{SE(3)} adjoint 矩阵 \\
+\texttt{flexid\_ad(xi)} & 计算 \texttt{se(3)} 小 adjoint 矩阵 \\
+\end{longtable}
+
+示例：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{xi} \OperatorTok{=}\NormalTok{ [}\FloatTok{0.1}\OperatorTok{;} \OperatorTok{{-}}\FloatTok{0.2}\OperatorTok{;} \FloatTok{0.05}\OperatorTok{;} \FloatTok{0.3}\OperatorTok{;} \FloatTok{0.1}\OperatorTok{;} \OperatorTok{{-}}\FloatTok{0.4}\NormalTok{]}\OperatorTok{;}
+\VariableTok{g} \OperatorTok{=} \VariableTok{flexid\_expSE3}\NormalTok{(}\VariableTok{xi}\NormalTok{)}\OperatorTok{;}
+\VariableTok{xi\_back} \OperatorTok{=} \VariableTok{flexid\_logSE3}\NormalTok{(}\VariableTok{g}\NormalTok{)}\OperatorTok{;}
+\VariableTok{Ad} \OperatorTok{=} \VariableTok{flexid\_adjointSE3}\NormalTok{(}\VariableTok{g}\NormalTok{)}\OperatorTok{;}
+\VariableTok{ad\_xi} \OperatorTok{=} \VariableTok{flexid\_ad}\NormalTok{(}\VariableTok{xi}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{坐标和物理量约定}\label{ux5750ux6807ux548cux7269ux7406ux91cfux7ea6ux5b9a}
+
+整个库采用以下约定：
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+物理量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+顺序/坐标系
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+twist / strain & \texttt{{[}angular;\ linear{]}\ =\ {[}omega;\ v{]}} 或
+\texttt{{[}kappa;\ gamma{]}} \\
+wrench & \texttt{{[}moment;\ force{]}\ =\ {[}tau;\ f{]}} \\
+四元数 & scalar-first \texttt{{[}q0;q1;q2;q3{]}} \\
+默认速度 & body/material frame 表示 \\
+\texttt{SE(3)} 位姿 & \texttt{g\ =\ {[}R\ r;\ 0\ 1{]}} \\
+\end{longtable}
+
+如果接入其他机器人库，例如 Robotics System Toolbox、Pinocchio、Drake
+或自研刚体动力学代码，最需要注意的是 wrench/twist
+顺序是否一致。有些库采用 \texttt{{[}linear;\ angular{]}} 或
+\texttt{{[}force;\ moment{]}}，接入时需要显式置换。
+
+\section{将本项目作为通用机器人动力学库使用}\label{ux5c06ux672cux9879ux76eeux4f5cux4e3aux901aux7528ux673aux5668ux4ebaux52a8ux529bux5b66ux5e93ux4f7fux7528}
+
+推荐扩展新机器人模型时遵循以下流程：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{定义构型变量}：确定广义坐标 \texttt{q} 如何映射到 Cosserat
+  应变或多体关节空间。
+\item
+  \textbf{定义位姿递推}：如果是连续体/柔性体，复用
+  \texttt{Forward\_eta}、\texttt{IDM\_ORIN\_spectral}；如果是离散多体机器人，可复用
+  \texttt{src/liegroups} 和 \texttt{src/robotics} 的 SE(3)
+  工具构建每段变换。
+\item
+  \textbf{定义惯性与弹性}：填充
+  \texttt{Const.M\_cal}、\texttt{Const.Kee}、\texttt{Const.Dee}
+  或自定义对应函数。
+\item
+  \textbf{定义载荷模型}：通过 \texttt{Config.LoadModels}
+  选择或组合重力、端点载荷、阻尼、流体、自定义接触/环境 wrench。
+\item
+  \textbf{计算逆动力学}：调用 \texttt{flexid\_idm} 或
+  \texttt{rod.inverseDynamics}。
+\item
+  \textbf{计算线性化}：调用
+  \texttt{flexid\_tidm}、\texttt{rod.tangentInverseDynamics}
+  或有限差分验证工具。
+\item
+  \textbf{用于控制/优化}：将 \texttt{Q\_a} 和 \texttt{J} 接入 Newton
+  求解、MPC、轨迹优化或参数辨识。
+\end{enumerate}
+
+一个最小通用模板为：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{startup\_flexid}
+\NormalTok{[}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{] }\OperatorTok{=} \VariableTok{continuum\_arm\_parameters}\NormalTok{(}\SpecialStringTok{\textquotesingle{}length\textquotesingle{}}\OperatorTok{,}\FloatTok{0.5}\NormalTok{)}\OperatorTok{;}
+\VariableTok{Config}\NormalTok{.}\VariableTok{LoadModels} \OperatorTok{=} \VariableTok{load\_model\_presets}\NormalTok{(}\SpecialStringTok{\textquotesingle{}continuum\_arm\textquotesingle{}}\NormalTok{)}\OperatorTok{;}
+
+\VariableTok{rod} \OperatorTok{=} \VariableTok{FlexibleCosseratRod}\NormalTok{(}\VariableTok{Const}\OperatorTok{,} \VariableTok{Config}\NormalTok{)}\OperatorTok{;}
+\VariableTok{rod} \OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{setState}\NormalTok{(}\VariableTok{q}\OperatorTok{,} \VariableTok{q\_dot}\OperatorTok{,} \VariableTok{q\_dot\_dot}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{F0}\OperatorTok{,} \VariableTok{Qa}\NormalTok{] }\OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{inverseDynamics}\NormalTok{(}\VariableTok{t}\NormalTok{)}\OperatorTok{;}
+
+\VariableTok{integrator} \OperatorTok{=} \VariableTok{NewmarkTIDMIntegrator}\NormalTok{(}\VariableTok{rod}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\VariableTok{a}\OperatorTok{,}\VariableTok{b}\NormalTok{] }\OperatorTok{=} \VariableTok{integrator}\NormalTok{.}\VariableTok{tangentCoefficients}\NormalTok{(}\VariableTok{dt}\NormalTok{)}\OperatorTok{;}
+\NormalTok{[}\OperatorTok{\textasciitilde{},\textasciitilde{},}\VariableTok{J}\NormalTok{] }\OperatorTok{=} \VariableTok{rod}\NormalTok{.}\VariableTok{tangentInverseDynamics}\NormalTok{(}\VariableTok{a}\OperatorTok{,}\VariableTok{b}\OperatorTok{,}\VariableTok{t}\NormalTok{)}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+这样包装后，项目不再只是某个柔性管道实验脚本，而是一个包含李群运动学、逆动力学、切线线性化、可配置载荷和时间积分的机器人动力学工具库。
+
+\end{document}
