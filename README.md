@@ -15,10 +15,6 @@ FlexIDM is a MATLAB research codebase for **flexible multibody kinematics and dy
 
 The repository has been reorganized from exploratory scripts into a GitHub-ready library layout with reusable `src/` functions, reproducible examples, smoke tests and documentation.
 
-<p align="center">
-  <img src="assets/beam_vibration.gif" alt="Flexible beam vibration demo" width="520"/>
-</p>
-
 ## Why this project is relevant for robotics roles
 
 This code demonstrates practical experience with the components that appear in robot dynamics, manipulation and simulation roles:
@@ -156,7 +152,7 @@ The TIDM algorithm repeats the same pipeline for first-order variations, produci
 
 ## Important cleanup from the original research scripts
 
-The original project was exploratory and contained absolute Windows logging paths and script-level side effects.  This GitHub version keeps the algorithmic implementation but removes those side effects from the core integration path:
+This GitHub version keeps the algorithmic implementation but removes those side effects from the core integration path:
 
 - no hard-coded `D:/...` output writes in the cleaned `src/models/Time_integration_Newton_beam_released_spectral.m`;
 - reusable parameter constructor instead of script-only parameters;
@@ -176,7 +172,6 @@ This version includes several additions designed to make the repository read as 
 - API wrappers `flexid_idm`, `flexid_tidm` and `flexid_validate_tidm` for cleaner integration into other robot projects.
 
 ## Roadmap
-
 - Add benchmark scripts comparing spectral and ODE spatial integration.
 - Add Python/MATLAB Engine wrapper for batch simulation experiments.
 - Package examples as MATLAB Live Scripts for portfolio presentation.
@@ -184,4 +179,4 @@ This version includes several additions designed to make the repository read as 
 
 ## License
 
-MIT License.  See `LICENSE`.
+See `LICENSE`.
