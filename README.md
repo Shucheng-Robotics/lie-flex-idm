@@ -1,5 +1,5 @@
 # FlexIDM: Lie-Group Inverse Dynamics for Flexible Multibody Systems
-Please cite Boyer F*, Zhang S*, Lebastard V*, et al. Non-material Poincaré-Cosserat equations: application to slender sliding structures and fluid-structure interactions[J]. 2026.
+Please cite: Boyer F*, Zhang S*, Lebastard V*, et al. Non-material Poincaré-Cosserat equations: application to slender sliding structures and fluid-structure interactions[J]. 2026.
 https://doi.org/10.21203/rs.3.rs-8885529/v1
 
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2021b%2B-blue.svg)](https://www.mathworks.com/products/matlab.html)
