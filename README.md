@@ -8,7 +8,7 @@ https://doi.org/10.21203/rs.3.rs-8885529/v1
 FlexIDM is a MATLAB research codebase for **flexible multibody kinematics and dynamics** using **Lie group / Lie algebra representations**.  The project implements:
 
 - **IDM** - recursive inverse dynamics for Cosserat-style flexible bodies.
-- **TIDM** - tangent inverse dynamics for the analytical Jacobian used in Newton iterations.
+- **TIDM** - tangent inverse dynamics for the calculation of Jacobian Residual used in Newton iterations.
 - **SE(3)/SO(3) tools** - exponential/logarithm maps, adjoint operators and quaternion utilities.
 - **Spectral spatial integration** - Chebyshev/Legendre collocation for reconstructing orientation, position, twist and internal wrench fields.
 - **Implicit Newmark-Newton integration** - stable time marching for reduced flexible coordinates.
